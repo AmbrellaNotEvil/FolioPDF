@@ -15,6 +15,12 @@
 
 ## Русский
 
+<p align="center">
+  <a href="https://github.com/AmbrellaNotEvil/FolioPDF/releases/latest/download/Folio-Windows.exe"><img src="docs/windows-ru.svg" alt="Скачать для Windows x64" width="228"></a>
+  &nbsp;
+  <a href="https://github.com/AmbrellaNotEvil/FolioPDF/releases/latest/download/Folio-Ubuntu"><img src="docs/ubuntu-ru.svg" alt="Скачать для Ubuntu x64" width="228"></a>
+</p>
+
 Folio помогает собрать бумажные листы и фотографии в один PDF. Отсканируйте страницы, выровняйте текст, уберите лишние поля и расставьте листы в нужном порядке. При сохранении Folio сам создаст папку с сегодняшней датой.
 
 **Интерфейс приложения на русском языке.** Обработка происходит на компьютере. Для редактирования готовых изображений сканер не нужен.
@@ -132,6 +138,12 @@ Folio/
 <a id="en"></a>
 
 ## English
+
+<p align="center">
+  <a href="https://github.com/AmbrellaNotEvil/FolioPDF/releases/latest/download/Folio-Windows.exe"><img src="docs/windows-en.svg" alt="Download for Windows x64" width="228"></a>
+  &nbsp;
+  <a href="https://github.com/AmbrellaNotEvil/FolioPDF/releases/latest/download/Folio-Ubuntu"><img src="docs/ubuntu-en.svg" alt="Download for Ubuntu x64" width="228"></a>
+</p>
 
 Folio turns paper scans and photos into a single PDF. Straighten text, trim the margins and arrange the pages before saving. Folio creates a folder for the current date when you save your first file of the day.
 

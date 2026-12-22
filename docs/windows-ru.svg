@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="228" height="62" viewBox="0 0 228 62">
+  <title>Скачать для Windows x64</title>
+  <rect x="1" y="1" width="226" height="60" rx="11" fill="#0959BB" stroke="#ffffff" stroke-opacity=".28"/>
+  <g transform="translate(30 31)"><path fill="white" d="M-14-14H-1V-1H-14ZM1-14H14V-1H1ZM-14 1H-1V14H-14ZM1 1H14V14H1Z"/></g>
+  <g fill="white" font-family="DejaVu Sans, sans-serif">
+    <text x="57" y="24" font-size="13">Скачать для</text>
+    <text x="56" y="45" font-size="17" font-weight="bold">Windows x64</text>
+  </g>
+  <path d="M202 21v14m-6-6 6 6 6-6m-14 8v4h16v-4" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

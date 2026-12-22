@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="228" height="62" viewBox="0 0 228 62">
+  <title>Скачать для Ubuntu x64</title>
+  <rect x="1" y="1" width="226" height="60" rx="11" fill="#B7370B" stroke="#ffffff" stroke-opacity=".28"/>
+  <g transform="translate(30 31)"><circle r="11" stroke="white" stroke-width="4" fill="none"/><g transform="rotate(180)"><path d="M6 0H15" stroke="#B7370B" stroke-width="2"/><circle cx="14" r="4.3" fill="white" stroke="#B7370B" stroke-width="1.6"/></g><g transform="rotate(60)"><path d="M6 0H15" stroke="#B7370B" stroke-width="2"/><circle cx="14" r="4.3" fill="white" stroke="#B7370B" stroke-width="1.6"/></g><g transform="rotate(-60)"><path d="M6 0H15" stroke="#B7370B" stroke-width="2"/><circle cx="14" r="4.3" fill="white" stroke="#B7370B" stroke-width="1.6"/></g></g>
+  <g fill="white" font-family="DejaVu Sans, sans-serif">
+    <text x="57" y="24" font-size="13">Скачать для</text>
+    <text x="56" y="45" font-size="17" font-weight="bold">Ubuntu x64</text>
+  </g>
+  <path d="M202 21v14m-6-6 6 6 6-6m-14 8v4h16v-4" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
