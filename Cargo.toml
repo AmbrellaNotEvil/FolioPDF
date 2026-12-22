@@ -1,6 +1,6 @@
 [package]
 name = "folio"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 
 [dependencies]
@@ -9,6 +9,20 @@ image={version="0.25",default-features=false,features=["png","jpeg","bmp","tiff"
 chrono="0.4"
 rfd="0.15"
 tempfile="3"
+serde={version="1",features=["derive"]}
+serde_json="1"
+reqwest={version="0.12",default-features=false,features=["blocking","json","multipart"]}
+sha2="0.10"
+webbrowser="1"
+[target.'cfg(target_os = "linux")'.dependencies]
+keyring={version="3",features=["sync-secret-service","crypto-rust","vendored"]}
+[target.'cfg(windows)'.dependencies]
+keyring={version="3",features=["windows-native"]}
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+reqwest={version="0.12",default-features=false,features=["rustls-tls-native-roots"]}
+[target.'cfg(target_os = "macos")'.dependencies]
+reqwest={version="0.12",default-features=false,features=["native-tls"]}
+keyring={version="3",features=["apple-native"]}
 [profile.dev]
 debug=0
 opt-level=1

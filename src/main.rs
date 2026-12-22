@@ -1,5 +1,7 @@
 #![cfg_attr(windows, windows_subsystem = "windows")]
+mod archive;
 mod engine;
+mod paperless;
 #[cfg(test)]
 mod tests;
 use eframe::egui::*;
@@ -34,8 +36,11 @@ enum Done {
     Add(Vec<Doc>),
     Edit(Doc),
     Saved(PathBuf),
+    Connected(paperless::Settings),
+    Queued(Option<PathBuf>, String),
 }
 struct App {
+    archive: archive::Archive,
     pages: Vec<Page>,
     idx: usize,
     base: PathBuf,
@@ -79,6 +84,7 @@ impl App {
             .filter(|p| p.is_absolute())
             .unwrap_or(home.join("Folio"));
         let mut app = Self {
+            archive: archive::Archive::new(home.join(".folio-paperless")),
             pages: vec![],
             idx: 0,
             base,
@@ -152,6 +158,17 @@ impl App {
                     .set_description(e)
                     .show();
             }
+            Ok(Done::Connected(cfg)) => {
+                self.archive.connected(cfg);
+                self.msg = "Paperless подключён".into();
+            }
+            Ok(Done::Queued(local, msg)) => {
+                self.archive.refresh();
+                self.archive.title.clear();
+                self.dirty = false;
+                self.last = local.and_then(|p| p.parent().map(PathBuf::from));
+                self.msg = msg;
+            }
             Ok(Done::Saved(p)) => {
                 self.dirty = self.ext != "pdf" && self.pages.len() > 1;
                 self.msg = format!("Сохранено   {}", p.display());
@@ -212,6 +229,7 @@ fn frame() -> Frame {
 impl eframe::App for App {
     fn update(&mut self, c: &Context, _: &mut eframe::Frame) {
         self.poll(c);
+        self.archive.update(c, &mut self.msg, self.job.is_none());
         if c.input(|i| i.viewport().close_requested())
             && !self.exit
             && (self.dirty || self.job.is_some())
@@ -270,7 +288,25 @@ impl eframe::App for App {
                 }
                 u.with_layout(Layout::right_to_left(Align::Center), |u| {
                     u.add_enabled_ui(count > 0 && !self.crop && self.angle == 0., |u| {
-                        if primary(u, "Сохранить") {
+                        let remote = self.ext == "pdf" && self.archive.active();
+                        let label = if remote {
+                            if self.archive.cfg.mode == paperless::Mode::Both {
+                                "Сохранить и отправить"
+                            } else {
+                                "В Paperless"
+                            }
+                        } else {
+                            "Сохранить"
+                        };
+                        if u.add_enabled_ui(!remote || !self.archive.running(), |u| {
+                            primary(u, label)
+                        })
+                        .inner
+                        {
+                            if remote {
+                                self.queue_pdf(c, self.archive.cfg.mode == paperless::Mode::Both);
+                                return;
+                            }
                             let ext = self.ext;
                             let pages = if ext == "pdf" {
                                 self.pages.iter().map(|p| p.a.clone()).collect()
@@ -300,6 +336,7 @@ impl eframe::App for App {
                 });
             });
         });
+        self.archive_window(c, busy);
         if self.settings {
             Window::new("Настройки")
                 .open(&mut self.settings)
@@ -316,13 +353,22 @@ impl eframe::App for App {
                         }
                     }
                     u.label("При сохранении создаётся папка ДД-ММ-ГГГГ.");
+                    u.separator();
+                    if u.button("Настроить Paperless-ngx…").clicked() {
+                        self.archive.open = true;
+                    }
                 });
         }
         TopBottomPanel::bottom("status")
             .frame(Frame::new().fill(Color32::WHITE).inner_margin(9))
             .show(c, |u| {
                 u.horizontal(|u| {
-                    if self.job.is_some() {
+                    if u.button(format!("Paperless · {}", self.archive.pending()))
+                        .clicked()
+                    {
+                        self.archive.open = true;
+                    }
+                    if self.job.is_some() || self.archive.running() {
                         u.spinner();
                     }
                     if let Some(p) = &self.last {

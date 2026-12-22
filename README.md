@@ -35,6 +35,25 @@ Folio помогает собрать бумажные листы и фотог�
 | Собрать документ | Миниатюры, масштабирование, перестановка и удаление страниц, отмена до шести правок на каждой странице |
 | Сохранить результат | Все страницы в один PDF или текущая страница в JPG, JPEG, PNG, TIFF, BMP или WebP |
 
+### Paperless-ngx · с версии 0.2.0
+
+По умолчанию Folio сохраняет документы на компьютере. Подключение архива необязательно.
+
+1. В профиле Paperless-ngx получите API-токен. Учётной записи нужны права на добавление документов, просмотр задач, тегов, типов документов и корреспондентов.
+2. Нажмите **Paperless** внизу окна или **Настройки → Настроить Paperless-ngx**. Введите адрес сервера, например `https://archive.example.org`, без `/api/`, и токен. Нажмите **Проверить и подключить**. Для сетевых адресов нужен HTTPS с доверенным сертификатом. HTTP доступен только на localhost, 127.0.0.1 и ::1.
+3. Выберите теги, тип документа и корреспондента. Эти значения сохраняются для следующих отправок. Название применяется к одному документу. Для обновления справочников повторите проверку подключения.
+4. Выберите действие для PDF или нажмите **Отправить все страницы в Paperless** для разовой отправки. Отдельные изображения всегда сохраняются локально.
+
+| Режим | При сохранении PDF |
+| --- | --- |
+| Только локально | PDF в папке текущего дня |
+| Только Paperless | PDF в очереди до подтверждения обработки, затем только в архиве |
+| Локально + Paperless | PDF в папке текущего дня и отправка в архив |
+
+**Очередь.** Пока Folio открыт, он проверяет состояние задач и повторяет подключение после потери сети. После успешной обработки можно открыть документ в браузере. Если ответ на загрузку потерян, проверьте архив перед ручным повтором. Folio пропускает идентичные PDF для того же адреса. Смена режима не отменяет уже добавленные задания. Отключение удаляет токен текущего сервера из хранилища и приостанавливает очередь.
+
+**Конфиденциальность.** Токен хранится в системной службе паролей (Secret Service в Ubuntu, Credential Manager в Windows, Keychain в macOS). В домашней папке `.folio-paperless` хранятся настройки, справочники, история и незашифрованные PDF незавершённых заданий. Не удаляйте эту папку, пока в ней есть нужные сканы. Распознавание текста выполняет ваш сервер Paperless-ngx.
+
 ### Установка
 
 Для сборки скачайте исходники через **Code → Download ZIP**, распакуйте архив и откройте терминал в папке с `Cargo.toml`. Установите стабильную версию [Rust с Cargo](https://rustup.rs/). Если у вас уже есть готовый файл для Ubuntu или Windows, Rust не потребуется.
@@ -156,6 +175,25 @@ Folio turns paper scans and photos into a single PDF. Straighten text, trim the 
 | Clean up a scan | Crop with the mouse, increase contrast, convert to grayscale or black and white |
 | Arrange a document | Browse thumbnails, zoom, reorder or remove pages and undo up to six edits per page |
 | Export | Save all pages as one PDF or the current page as JPG, JPEG, PNG, TIFF, BMP or WebP |
+
+### Paperless-ngx · available in 0.2.0
+
+Folio saves locally by default. Connecting an archive is optional.
+
+1. Obtain an API token in your Paperless-ngx profile. The account needs permission to add documents and read tasks, tags, document types and correspondents.
+2. Click **Paperless** in the status bar. Enter the server URL, such as `https://archive.example.org`, without `/api/`, and the token. Click **Проверить и подключить** (Test and connect). Use HTTPS with a trusted certificate. Plain HTTP is limited to localhost, 127.0.0.1 and ::1.
+3. Choose default tags, a document type and a correspondent. The optional title applies to the next upload only. Test the connection again to refresh the lists.
+4. Select a PDF save mode or click **Отправить все страницы в Paperless** to send all pages once. Individual image exports always stay local.
+
+| Mode | PDF destination |
+| --- | --- |
+| Только локально | Local date folder |
+| Только Paperless | Temporary queue until processing succeeds, then the archive only |
+| Локально + Paperless | Both the local date folder and the archive |
+
+**Queue.** While open, Folio polls tasks and retries connection failures. Open the archived document in a browser after processing. If the upload response is lost, check the archive before retrying manually. Folio skips identical PDFs for the same server URL. Switching modes does not cancel queued jobs. Disconnecting removes the current server token from the credential store and pauses the queue.
+
+**Privacy.** Tokens use Ubuntu Secret Service, Windows Credential Manager or macOS Keychain. Settings, cached metadata, history and unencrypted pending PDFs are stored in the home directory under `.folio-paperless`. Do not delete this directory while it contains documents you need. Paperless-ngx handles OCR on your server.
 
 ### Installation
 
