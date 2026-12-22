@@ -233,3 +233,6 @@ The first save each day creates a `DD-MM-YYYY` folder. Filenames include the tim
 > **Export notes.** PDFs contain images without OCR. Folio uses the export dpi setting to calculate the physical size of every page. Use the same resolution throughout a document to preserve scale. Only the first page of a multipage TIFF is imported.
 
 [Back to top](#folio) · [Русский ↑](#ru)
+
+<img width="1160" height="780" alt="Folio" src="https://github.com/user-attachments/assets/44651d9a-c55f-47f5-abcd-3aafff06dbe5" />
+
